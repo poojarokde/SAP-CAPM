@@ -1,0 +1,28 @@
+{
+  "name": "mycapapp",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@sap/cds": "^9",
+    "better-sqlite3": "^12.6.2",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2"
+  },
+  "cds": {
+  "features": {
+    "sqlite_json": false
+  },
+  "requires": {
+    "db": {
+      "kind": "sqlite",
+      "url": "sqlite:db.sqlite"
+    }
+  }
+},
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true
+}
