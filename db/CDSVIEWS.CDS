@@ -13,7 +13,7 @@ context CDSViews {
     NET_AMOUNT as![NetAmount],
     TAX_AMOUNT as![TaxAmount],
     CURRENCY as![CurrencyCode],
-    OVERALL_STATUS as![OverallStatus],
+    OVERALL_S666TATUS as![OverallStatus],
     Items.PRODUCT_GUID.PRODUCT_ID as![ProductId],
     Items.PRODUCT_GUID.DESCRIPTION as![Description],
     PARTNER_GUID.ADDRESS_GUID.CITY as![City],

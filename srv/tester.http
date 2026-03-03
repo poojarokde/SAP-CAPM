@@ -1,0 +1,109 @@
+http://localhost:4004/odata/v4/MyService/anubhav(name='Pooja')
+
+###describe the entity
+http://localhost:4004/odata/v4/CatalogService
+
+###
+http://localhost:4004/odata/v4/CatalogService/$metadata
+
+###Read all data
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet
+
+###
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?select=ID,nameFirst,nameLast,sex,email
+
+###
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet/$count
+
+###
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$top=2&$skip=2
+
+###
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet/02BD2137-0890-1EEA-A6C2-BB55C197E7FB
+
+###
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$filter=bankName eq 'My Bank of San Francisco'
+
+###
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?filter=contains
+
+###
+http://localhost:4004/odata/v4/CatalogService/PurchaseOrderSet
+
+###
+http://localhost:4004/odata/v4/CatalogService/PurchaseOrderSet/74867AD200E41EDBA5D8B0C98DC27392?$expand=ITEMS
+
+
+### Testing deep insert
+
+POST http://localhost:4004/odata/v4/CatalogService/PurchaseOrderSet
+Content-Type: application/json
+
+{
+  "CURRENCY_code": "EUR",
+  "GROSS_AMOUNT": 6251.07,
+  "NET_AMOUNT": 5253.00,
+  "TAX_AMOUNT": 998.07,
+  "NODE_KEY": "74867AD200E41EDBA5D8B0C98DC27392",
+  "PO_ID": "300000003",
+  "LIFECYCLE_STATUS": "N",
+  "OVERALL_STATUS": "P",
+  "NOTE": "Deep insert",
+  "ITEMS": [
+    {
+      "CURRENCY_code": "GBP",
+      "GROSS_AMOUNT": 3566.43,
+      "NET_AMOUNT": 2997.00,
+      "TAX_AMOUNT": 569.43,
+      "NODE_KEY": "74867AD200E41EDBA5D8B0C98DC2E666",
+      "PO_ITEM_POS": 10,
+      "PRODUCT_GUID_NODE_KEY": "74867AD200E41EDBA5D8B06B26F83456"
+    },
+    {
+      "CURRENCY_code": "GBP",
+      "GROSS_AMOUNT": 1017.45,
+      "NET_AMOUNT": 855,
+      "TAX_AMOUNT": 162.45,
+      "NODE_KEY": "74867AD200E41EDBA5D8B0CBD35D6060",
+      "PO_ITEM_POS": 20,
+      "PRODUCT_GUID_NODE_KEY": "74867AD200E41EDBA5D8B06B26ECC052"
+    },
+    {
+      "CURRENCY_code": "GBP",
+      "GROSS_AMOUNT": 139.23,
+      "NET_AMOUNT": 117,
+      "TAX_AMOUNT": 22.23,
+      "NODE_KEY": "74867AD200E41EDBA5D8B0CBD35D6061",
+      "PO_ITEM_POS": 30,
+      "PRODUCT_GUID_NODE_KEY": "74867AD200E41EDBA5D8B06B26F26052"
+    },
+    {
+      "CURRENCY_code": "GBP",
+      "GROSS_AMOUNT": 1188.81,
+      "NET_AMOUNT": 999,
+      "TAX_AMOUNT": 189.81,
+      "NODE_KEY": "74867AD200E41EDBA5D8B0CBD35D6062",
+      "PO_ITEM_POS": 40,
+      "PRODUCT_GUID_NODE_KEY": "74867AD200E41EDBA5D8B06B26F80052"
+    },
+    {
+      "CURRENCY_code": "GBP",
+      "GROSS_AMOUNT": 339.15,
+      "NET_AMOUNT": 285,
+      "TAX_AMOUNT": 54.15,
+      "NODE_KEY": "74867AD200E41EDBA5D8B0CBD35E6063",
+      "PO_ITEM_POS": 50,
+      "PRODUCT_GUID_NODE_KEY": "74867AD200E41EDBA5D8B06B26E34567"
+    }
+  ]
+}
+
+
+###
+http://localhost:4004/odata/v4/CatalogService/getLargestOrder()
+
+###
+POST http://localhost:4004/odata/v4/CatalogService/PurchaseOrderSet/74867AD200E41EDBA5D8B0C98DC28052/boost
+Content-Type: application/json
+
+{}
